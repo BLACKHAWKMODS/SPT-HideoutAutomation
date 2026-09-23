@@ -1,5 +1,6 @@
-﻿using BepInEx.Logging;
+using BepInEx.Logging;
 using EFT.UI;
+using EFT.Communications;
 using System;
 using System.Diagnostics;
 using System.Reflection;
@@ -28,7 +29,7 @@ namespace HideoutAutomation.Helpers
         internal static void LogErrorWithNotification(string error)
         {
             LogError(error);
-            NotificationManagerClass.DisplayMessageNotification(error, EFT.Communications.ENotificationDurationType.Default, EFT.Communications.ENotificationIconType.Alert, Color.red);
+            NotificationManager.DisplayMessageNotification(error, EFT.Communications.ENotificationDurationType.Default, EFT.Communications.ENotificationIconType.Alert, Color.red);
         }
 
         internal static void LogException(Exception exception)
@@ -58,7 +59,7 @@ namespace HideoutAutomation.Helpers
         internal static void LogInfoWithNotification(string info)
         {
             LogInfo(info);
-            NotificationManagerClass.DisplayMessageNotification(info);
+            NotificationManager.DisplayMessageNotification(info);
         }
 
         internal static void LogStackTraceToConsole(StackTrace stackTrace)

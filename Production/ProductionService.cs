@@ -1,4 +1,4 @@
-﻿using Comfort.Common;
+using Comfort.Common;
 using EFT;
 using EFT.Hideout;
 using HideoutAutomation.Extensions;
@@ -22,7 +22,7 @@ namespace HideoutAutomation.Production
 
         public ProductionService()
         {
-            Singleton<HideoutClass>.Instance.ProductionController.OnProductionComplete += async (obj) =>
+            Singleton<HideoutRepresentation>.Instance.ProductionController.OnProductionComplete += async (obj) =>
             {
                 try
                 {
@@ -48,7 +48,7 @@ namespace HideoutAutomation.Production
                         LogHelper.LogInfoWithNotification($"{areaType} GetProducedItems {completedSchemeId}.");
                     bool showItemsListWindow = false;
                     if (this.CanFindProduction(completedSchemeId))
-                        await Singleton<HideoutClass>.Instance.GetProducedItems(producer, completedSchemeId, showItemsListWindow);
+                        await Singleton<HideoutRepresentation>.Instance.GetProducedItems(producer, completedSchemeId, showItemsListWindow);
                     producer.GetItems(completedSchemeId);
                     int count = this.GetAreaCount(areaType);
                     if (count > 0)
@@ -58,7 +58,7 @@ namespace HideoutAutomation.Production
                             LogHelper.LogInfoWithNotification($"GetAreaCount {count}.");
                         ProductionBuild? next = await this.startFromStack(areaType);
                         if (next != null)
-                            Singleton<HideoutClass>.Instance.StartProducing(next);
+                            Singleton<HideoutRepresentation>.Instance.StartProducing(next);
                     }
 
                     await this.GetState();
@@ -132,7 +132,7 @@ namespace HideoutAutomation.Production
                 produceView.UpdateView();
         }
 
-        private static bool isContinuousScheme(GClass2431 producer, string completedSchemeId)
+        private static bool isContinuousScheme(ItemsProducerBase producer, string completedSchemeId)
         {
             return producer.Schemes.ContainsKey(completedSchemeId) && producer.Schemes[completedSchemeId].continuous;
         }

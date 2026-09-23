@@ -1,21 +1,20 @@
-﻿using HideoutAutomation.Server.Patches;
 using SPTarkov.DI.Annotations;
+using SPTarkov.Reflection.Patching;
 using SPTarkov.Server.Core.DI;
+using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace HideoutAutomation.Server
 {
-    [Injectable(TypePriority = OnLoadOrder.PreSptModLoader)]
-    public class OnLoad() : IOnLoad
+    [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
+    public sealed class OnLoad(IEnumerable<IRuntimePatch> patches) : IOnLoad
     {
-        Task IOnLoad.OnLoad()
+        public Task OnLoadAsync(CancellationToken cancellationToken)
         {
-            new GameStart().Enable();
-            new HandleRecipe().Enable();
-            new MoveItem().Enable();
-            new SingleProductionStart().Enable();
-            new UnstackRewardIntoValidSize().Enable();
-            new UpgradeComplete().Enable();
+            cancellationToken.ThrowIfCancellationRequested();
+            foreach (IRuntimePatch patch in patches)
+                patch.Enable();
 
             return Task.CompletedTask;
         }

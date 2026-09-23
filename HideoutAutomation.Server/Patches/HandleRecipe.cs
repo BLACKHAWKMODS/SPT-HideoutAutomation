@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+using HarmonyLib;
+using SPTarkov.DI.Annotations;
 using SPTarkov.Reflection.Patching;
 using SPTarkov.Server.Core.Controllers;
 using SPTarkov.Server.Core.Models.Eft.Common;
@@ -7,6 +8,7 @@ using System.Reflection;
 
 namespace HideoutAutomation.Server.Patches
 {
+    [Injectable]
     public class HandleRecipe : AbstractPatch
     {
         [ThreadStatic]

@@ -174,7 +174,7 @@ namespace HideoutAutomation.MonoBehaviours
                         LogHelper.LogInfo($"Not in a raid.");
                     if (Globals.Debug)
                         LogHelper.LogInfo($"Handle hideout upgrades.");
-                    HideoutClass hideout = Singleton<HideoutClass>.Instance;
+                    HideoutRepresentation hideout = Singleton<HideoutRepresentation>.Instance;
                     if (hideout == null)
                     {
                         if (Globals.Debug)
@@ -225,9 +225,9 @@ namespace HideoutAutomation.MonoBehaviours
                                 else
                                 {
                                     HIPContributionCandidate? candidate = this.hideoutInProgressCreateContributionCandidate(hideout, data, areaType, requirements);
-                                    if (candidate != null)
+                                    if (candidate != null
+                                        && this.hideoutInProgressContribute(candidate.AreaData, candidate.ItemRequirements))
                                     {
-                                        this.hideoutInProgressContribute(candidate.AreaData, candidate.ItemRequirements);
                                         foreach (string msg in candidate.ContributionMessages)
                                             LogHelper.LogInfoWithNotification(msg);
                                         yield return this.refreshSimpleStashPanels();
@@ -291,11 +291,15 @@ namespace HideoutAutomation.MonoBehaviours
 
         private int getItemCount(string templateId, bool isSpawnedInSession)
         {
-            HideoutClass hideout = Singleton<HideoutClass>.Instance;
-            if (hideout == null || hideout.InventoryController_0 == null)
+            HideoutRepresentation hideout = Singleton<HideoutRepresentation>.Instance;
+            if (hideout == null)
+                return 0;
+            FieldInfo inventoryControllerField = typeof(HideoutRepresentation).GetField("_inventoryController", BindingFlags.Instance | BindingFlags.NonPublic);
+            InventoryController inventoryController = inventoryControllerField?.GetValue(hideout) as InventoryController;
+            if (inventoryController == null)
                 return 0;
             int count = 0;
-            IEnumerable<Item> items = hideout.InventoryController_0.Inventory.GetAllItemByTemplate(templateId);
+            IEnumerable<Item> items = inventoryController.Inventory.GetAllItemByTemplate(templateId);
             foreach (Item item in items)
             {
                 if (isSpawnedInSession == false || item.SpawnedInSession == true)
@@ -389,7 +393,7 @@ namespace HideoutAutomation.MonoBehaviours
                 LogHelper.LogErrorWithNotification("HA: Appears to have raid loaded");
             if (this.cancellationToken?.IsCancellationRequested == true)
                 LogHelper.LogErrorWithNotification("HA: CancellationRequested");
-            HideoutClass hideout = Singleton<HideoutClass>.Instance;
+            HideoutRepresentation hideout = Singleton<HideoutRepresentation>.Instance;
             if (hideout == null)
             {
                 if (Globals.Debug)
@@ -443,7 +447,7 @@ namespace HideoutAutomation.MonoBehaviours
 
         private bool isBlockedCurrency(Item item, int handoverValue)
         {
-            if (item is not MoneyItemClass moneyItemClass)
+            if (item is not Money moneyItemClass)
                 return false;
             int itemCount = this.getItemCount(item.TemplateId, item.SpawnedInSession);
             handoverValue = (int)(handoverValue * Globals.ThresholdCurrencyHandover);
@@ -468,7 +472,7 @@ namespace HideoutAutomation.MonoBehaviours
             }
         }
 
-        private void reloadHideoutRequirements(HideoutClass? hideout)
+        private void reloadHideoutRequirements(HideoutRepresentation? hideout)
         {
             this.lastRemoveAreaRequirements = null;
             this.lastRemoveCurrencyRequirements = null;
@@ -510,9 +514,9 @@ namespace HideoutAutomation.MonoBehaviours
             {
                 if (Globals.RemoveAreaRequirements && requirement is AreaRequirement areaRequirement)
                     requirementsToRemove.Add(requirement);
-                else if (Globals.RemoveCurrencyRequirements && requirement is ItemRequirement itemRequirement && itemRequirement.Item is MoneyItemClass)
+                else if (Globals.RemoveCurrencyRequirements && requirement is ItemRequirement itemRequirement && itemRequirement.Item is Money)
                     requirementsToRemove.Add(requirement);
-                else if (Globals.RemoveItemRequirements && requirement is ItemRequirement itemRequirement2 && itemRequirement2.Item is not MoneyItemClass)
+                else if (Globals.RemoveItemRequirements && requirement is ItemRequirement itemRequirement2 && itemRequirement2.Item is not Money)
                     requirementsToRemove.Add(requirement);
                 else if (Globals.RemoveSkillRequirements && requirement is SkillRequirement skillRequirement)
                     requirementsToRemove.Add(requirement);
@@ -589,35 +593,68 @@ namespace HideoutAutomation.MonoBehaviours
         }
 
         /// <summary>
-        /// Calls hip Transferbutton.Contribute() function.
-        /// https://github.com/tyfon7/hip/blob/main/src/TransferButton.cs
+        /// Performs the same contribution flow used by Hideout In Progress 3.x.
+        /// We intentionally do not reflect into TransferButton private fields because HIP 3.x
+        /// renamed those fields and made Contribute async. Instead, use HIP's public server route
+        /// and mirror its client-side inventory/requirement update sequence.
         /// </summary>
-        /// <returns></returns>
-        private void hideoutInProgressContribute(AreaData areaData, ItemRequirement[] itemRequirements)
+        private bool hideoutInProgressContribute(AreaData areaData, ItemRequirement[] itemRequirements)
         {
-            Type? transferButtonType = Globals.HIPTransferButtonType;
-            if (Globals.Debug)
-                LogHelper.LogInfo($"(HIP): transferButtonType={transferButtonType}");
-            if (transferButtonType != null)
+            HideoutRepresentation hideout = Singleton<HideoutRepresentation>.Instance;
+            if (hideout == null)
+                return false;
+
+            List<HideoutItemReference> hideoutItems = hideout.GetItemReferences(itemRequirements);
+            if (hideoutItems.Count == 0)
+                return false;
+
+            // HIP removes the selected items client-side first, then rolls back if the server rejects the contribution.
+            var deleteOperations = hideout.ResolveReferenceAction(hideoutItems);
+
+            try
             {
-                object transferButton = Activator.CreateInstance(transferButtonType);
-                Globals.HIPItemRequirementsFieldInfo?.SetValue(transferButton, itemRequirements);
-                Globals.HIPAreaDataFieldInfo?.SetValue(transferButton, areaData);
-                Globals.HIPContributeMethodInfo?.Invoke(transferButton, null);
+                var request = new
+                {
+                    area = areaData.Template.Type,
+                    items = hideoutItems.ToArray()
+                };
+
+                RequestHandler.PutJson("/hip/contribute", JsonConvert.SerializeObject(request));
             }
+            catch (Exception ex)
+            {
+                deleteOperations.RollBack();
+                LogHelper.LogError($"(HIP): contribution failed: {ex}");
+                return false;
+            }
+
+            // Keep the local hideout requirements in sync with the contribution, exactly like HIP's TransferButton.
+            foreach (HideoutItemReference transferredItem in hideoutItems)
+            {
+                ItemRequirement? requirement = itemRequirements.SingleOrDefault(r => r.TemplateId == transferredItem.Item.TemplateId);
+                if (requirement == null)
+                    continue;
+
+                requirement.BaseCount -= transferredItem.Count;
+                requirement.Retest();
+            }
+
+            // Recalculate hideout state after the items/requirements changed.
+            hideout.method_24();
+            return true;
         }
 
-        private HIPContributionCandidate? hideoutInProgressCreateContributionCandidate(HideoutClass hideout, AreaData data, EAreaType areaType, List<Requirement> requirements)
+        private HIPContributionCandidate? hideoutInProgressCreateContributionCandidate(HideoutRepresentation hideout, AreaData data, EAreaType areaType, List<Requirement> requirements)
         {
             if (Globals.Debug)
                 LogHelper.LogInfo($"(HIP): CheckItemRequirements.");
 
             List<string> itemIds = [];
             List<string> contributionMessages = [];
-            ItemRequirement[] itemRequirements = requirements.OfType<ItemRequirement>().Where(r => r.Item is not MoneyItemClass).ToArray();
+            ItemRequirement[] itemRequirements = requirements.OfType<ItemRequirement>().Where(r => r.Item is not Money).ToArray();
             foreach (ItemRequirement itemRequirement in itemRequirements)
             {
-                var contributions = hideout.method_21([itemRequirement]);
+                var contributions = hideout.GetItemReferences([itemRequirement]);
                 if (contributions.Count > 0)
                 {
                     if (Globals.Debug)
@@ -650,7 +687,9 @@ namespace HideoutAutomation.MonoBehaviours
                     continue;
                 }
 
-                this.hideoutInProgressContribute(candidate.AreaData, candidate.ItemRequirements);
+                if (this.hideoutInProgressContribute(candidate.AreaData, candidate.ItemRequirements) == false)
+                    continue;
+
                 contributed = true;
                 foreach (string contributionMessage in candidate.ContributionMessages)
                     LogHelper.LogInfoWithNotification(contributionMessage);

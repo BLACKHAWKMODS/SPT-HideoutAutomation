@@ -1,4 +1,4 @@
-﻿using BepInEx;
+using BepInEx;
 using BepInEx.Configuration;
 using HideoutAutomation.Helpers;
 using HideoutAutomation.Patches.Application;
@@ -51,7 +51,7 @@ namespace HideoutAutomation
         {
             new TarkovApplication_Init().Enable();
 
-            new HideoutClass_SetInventoryController().Enable();
+            new HideoutRepresentation_SetInventoryController().Enable();
 
             new HideoutProductionRequirementView_Show().Enable();
             new ProduceView_Close().Enable();

@@ -1,11 +1,10 @@
-﻿using Comfort.Common;
+using Comfort.Common;
 using EFT;
 using EFT.InputSystem;
 using HarmonyLib;
 using HideoutAutomation.Helpers;
 using HideoutAutomation.MonoBehaviours;
 using SPT.Reflection.Patching;
-using System;
 using System.Reflection;
 
 #nullable enable
@@ -21,45 +20,11 @@ namespace HideoutAutomation.Patches.Application
 
         private static void checkForHideoutInProgress()
         {
-            if (ModChecker.IsModLoaded("Tyfon.HideoutInProgress")
-                || ModChecker.IsModLoaded("com.tyfon.hideoutinprogress"))
-            {
-                if (Globals.Debug)
-                    LogHelper.LogInfo("com.tyfon.hideoutinprogress detected");
-                Globals.IsHideoutInProgress = true;
-                Type? transferButtonTargetType = ReflectionHelper.FindType("HideoutInProgress.TransferButton");
-                if (transferButtonTargetType == null)
-                {
-                    if (Globals.Debug)
-                        LogHelper.LogError("transferButtonTargetType not found.");
-                    return;
-                }
-                Globals.HIPTransferButtonType = transferButtonTargetType;
-                MethodInfo? contributeMethodInfo = transferButtonTargetType.GetMethod("Contribute", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-                if (contributeMethodInfo == null)
-                {
-                    if (Globals.Debug)
-                        LogHelper.LogError("contributeMethodInfo not found.");
-                    return;
-                }
-                Globals.HIPContributeMethodInfo = contributeMethodInfo;
-                FieldInfo? itemRequirementsFieldInfo = transferButtonTargetType.GetField("itemRequirements", BindingFlags.NonPublic | BindingFlags.Instance);
-                if (itemRequirementsFieldInfo == null)
-                {
-                    if (Globals.Debug)
-                        LogHelper.LogError("itemRequirementsFieldInfo not found.");
-                    return;
-                }
-                Globals.HIPItemRequirementsFieldInfo = itemRequirementsFieldInfo;
-                FieldInfo? areaDataFieldInfo = transferButtonTargetType.GetField("areaData", BindingFlags.NonPublic | BindingFlags.Instance);
-                if (areaDataFieldInfo == null)
-                {
-                    if (Globals.Debug)
-                        LogHelper.LogError("areaDataFieldInfo not found.");
-                    return;
-                }
-                Globals.HIPAreaDataFieldInfo = areaDataFieldInfo;
-            }
+            Globals.IsHideoutInProgress = ModChecker.IsModLoaded("Tyfon.HideoutInProgress")
+                || ModChecker.IsModLoaded("com.tyfon.hideoutinprogress");
+
+            if (Globals.Debug && Globals.IsHideoutInProgress)
+                LogHelper.LogInfo("com.tyfon.hideoutinprogress detected");
         }
 
         [PatchPostfix]
