@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 namespace HideoutAutomation.Server
 {
     [Injectable(TypePriority = OnUpdateOrder.HideoutCallbacks + 1)]
-    public class OnUpdate(ConfigServer configServer, SaveServer saveServer, HideoutAutomationService hideoutAutomationService) : IOnUpdate
+    public class OnUpdate(HideoutConfig hideoutConfig, SaveServer saveServer, HideoutAutomationService hideoutAutomationService) : IOnUpdate
     {
-        protected readonly HideoutConfig HideoutConfig = configServer.GetConfig<HideoutConfig>();
+        protected readonly HideoutConfig HideoutConfig = hideoutConfig;
 
         Task<bool> IOnUpdate.OnUpdateAsync(long secondsSinceLastRun, CancellationToken cancellationToken)
         {
