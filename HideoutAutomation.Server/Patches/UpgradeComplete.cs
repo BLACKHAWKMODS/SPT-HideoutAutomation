@@ -9,6 +9,7 @@ using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Hideout;
 using SPTarkov.Server.Core.Models.Eft.ItemEvent;
 using SPTarkov.Server.Core.Models.Utils;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services;
 using SPTarkov.Server.Core.Services.Locales;
 using SPTarkov.Server.Core.Utils;
@@ -22,12 +23,12 @@ namespace HideoutAutomation.Server.Patches
         [PatchPrefix]
         public static bool PatchPrefix(PmcData pmcData, HideoutUpgradeCompleteRequestData request, MongoId sessionID, ItemEventRouterResponse output)
         {
-            if (PatchServiceProvider.Provider.GetService<DatabaseService>() is DatabaseService databaseService
+            if (PatchServiceProvider.Provider.GetService<HideoutTable>() is HideoutTable hideout
                 && PatchServiceProvider.Provider.GetService<HttpResponseUtil>() is HttpResponseUtil httpResponseUtil
                 && PatchServiceProvider.Provider.GetService<ISptLogger<HideoutController>>() is ISptLogger<HideoutController> logger
                 && PatchServiceProvider.Provider.GetService<ServerLocalisationService>() is ServerLocalisationService serverLocalisationService)
             {
-                var hideout = databaseService.GetHideout();
+                
                 var profileHideoutArea = pmcData.Hideout?.Areas?.FirstOrDefault(area => area.Type == request.AreaType);
                 if (profileHideoutArea is null)
                 {
