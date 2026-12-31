@@ -6,6 +6,8 @@
     <Description>HideoutAutomation client plugin for SPT 5.0.1 (BepInEx 6 / IL2CPP)</Description>
     <LangVersion>latest</LangVersion>
     <Nullable>annotations</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -14,27 +16,11 @@
     <PathMap>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), ..))=HideoutAutomation\</PathMap>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <SptRoot Condition="'$(SptRoot)' == ''">C:\SPT 5</SptRoot>
-    <SptInterop>$(SptRoot)\BepInEx\interop</SptInterop>
-    <SptBepCore>$(SptRoot)\BepInEx\core</SptBepCore>
-    <SptTushonka>$(SptRoot)\BepInEx\plugins\sptushonka</SptTushonka>
-  </PropertyGroup>
-
-  <Target Name="CheckSpt5References" BeforeTargets="ResolveAssemblyReferences">
-    <Error Condition="!Exists('$(SptInterop)\Assembly-CSharp.dll')"
-           Text="SPT 5 IL2CPP interop assemblies were not found at $(SptInterop). Launch SPT 5.0.1 once, then build again or set -p:SptRoot to the correct game directory." />
-    <Error Condition="!Exists('$(SptBepCore)\BepInEx.Unity.IL2CPP.dll')"
-           Text="BepInEx 6 IL2CPP assemblies were not found at $(SptBepCore)." />
-    <Error Condition="!Exists('$(SptTushonka)\SPTushonka.Reflection.dll')"
-           Text="SPTushonka.Reflection.dll was not found at $(SptTushonka)." />
-    <Error Condition="!Exists('$(SptTushonka)\SPTushonka.Common.dll')"
-           Text="SPTushonka.Common.dll was not found at $(SptTushonka)." />
-  </Target>
-
   <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="EscapeFromTushonka.GameLibs" Version="1.3.5.1-*" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Modules" Version="5.0.0-pre.*" IncludeAssets="compile" PrivateAssets="all" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="SPTushonka.Analyzers.IL2CPP" Version="1.3.5.1-48982.7" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
@@ -50,49 +36,4 @@
     <Compile Include="..\Production\**\*.cs" Link="Production\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="..\Properties\AssemblyInfo.cs" Link="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-
-  <ItemGroup>
-    <!-- These are local SPT 5 runtime assemblies; none are copied into the plugin output. -->
-    <Reference Include="$(SptBepCore)\BepInEx.Core.dll" Private="false" />
-    <Reference Include="$(SptBepCore)\BepInEx.Unity.Common.dll" Private="false" />
-    <Reference Include="$(SptBepCore)\BepInEx.Unity.IL2CPP.dll" Private="false" />
-    <Reference Include="$(SptBepCore)\0Harmony.dll" Private="false" />
-    <Reference Include="$(SptBepCore)\Il2CppInterop.Common.dll" Private="false" />
-    <Reference Include="$(SptBepCore)\Il2CppInterop.Runtime.dll" Private="false" />
-    <Reference Include="$(SptInterop)\*.dll" Exclude="$(SptInterop)\__Generated.dll" Private="false" />
-    <Reference Include="$(SptTushonka)\SPTushonka.*.dll" Private="false" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Assembly-CSharp"><HintPath>$(SptInterop)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Comfort"><HintPath>$(SptInterop)\Comfort.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Comfort.Unity"><HintPath>$(SptInterop)\Comfort.Unity.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="CommonExtensions"><HintPath>$(SptInterop)\CommonExtensions.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="CoreServices"><HintPath>$(SptInterop)\CoreServices.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="ItemComponent.Types"><HintPath>$(SptInterop)\ItemComponent.Types.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="ItemTemplate.Types"><HintPath>$(SptInterop)\ItemTemplate.Types.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Sirenix.Serialization"><HintPath>$(SptInterop)\Sirenix.Serialization.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Il2Cppmscorlib"><HintPath>$(SptInterop)\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Il2CppSystem"><HintPath>$(SptInterop)\Il2CppSystem.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Il2CppSystem.Core"><HintPath>$(SptInterop)\Il2CppSystem.Core.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Diz.Jobs"><HintPath>$(SptInterop)\Diz.Jobs.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Diz.Resources"><HintPath>$(SptInterop)\Diz.Resources.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Diz.Binding"><HintPath>$(SptInterop)\Diz.Binding.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="DependencyManager"><HintPath>$(SptInterop)\DependencyManager.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine"><HintPath>$(SptInterop)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.CoreModule"><HintPath>$(SptInterop)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(SptInterop)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.AudioModule"><HintPath>$(SptInterop)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>$(SptInterop)\UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(SptInterop)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.UIModule"><HintPath>$(SptInterop)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.UI"><HintPath>$(SptInterop)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(SptInterop)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(SptInterop)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.TextCoreFontEngineModule"><HintPath>$(SptInterop)\UnityEngine.TextCoreFontEngineModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.TextCoreTextEngineModule"><HintPath>$(SptInterop)\UnityEngine.TextCoreTextEngineModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(SptInterop)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Unity.TextMeshPro"><HintPath>$(SptInterop)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
-  </ItemGroup>
-
 </Project>
