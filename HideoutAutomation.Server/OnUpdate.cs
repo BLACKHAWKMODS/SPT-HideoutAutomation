@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace HideoutAutomation.Server
 {
-    [Injectable(TypePriority = OnLoadOrder.SaveCallbacks)]
+    [Injectable(TypePriority = OnUpdateOrder.HideoutCallbacks + 1)]
     public class OnUpdate(ConfigServer configServer, SaveServer saveServer, HideoutAutomationService hideoutAutomationService) : IOnUpdate
     {
         protected readonly HideoutConfig HideoutConfig = configServer.GetConfig<HideoutConfig>();
