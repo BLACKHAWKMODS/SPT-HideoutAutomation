@@ -10,6 +10,7 @@ using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Hideout;
 using SPTarkov.Server.Core.Models.Eft.ItemEvent;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Models.Enums.Hideout;
 using SPTarkov.Server.Core.Routers;
 using SPTarkov.Server.Core.Services;
@@ -25,7 +26,7 @@ namespace HideoutAutomation.Server
     public class HideoutAutomationService(
         ProfileHelper profileHelper,
         HideoutAutomationStore hideoutAutomationStore,
-        DatabaseService databaseService,
+        HideoutTable hideoutTable,
         HideoutController hideoutController,
         HideoutHelper hideoutHelper,
         InventoryHelper inventoryHelper,
@@ -238,7 +239,7 @@ namespace HideoutAutomation.Server
             PmcData? pmcData = profileHelper.GetPmcProfile(sessionId);
             if (pmcData == null)
                 return;
-            IEnumerable<HideoutAreas?> areas = databaseService.GetHideout().Areas.Select(a => a.Type);
+            IEnumerable<HideoutAreas?> areas = hideoutTable.Areas.Select(a => a.Type);
             foreach (HideoutAreas? area in areas)
             {
                 if (area is null)
@@ -414,7 +415,7 @@ namespace HideoutAutomation.Server
 
         private HideoutProduction? getHideoutProduction(MongoId recipeId)
         {
-            return databaseService.GetHideout().Production.Recipes?.FirstOrDefault(prod => prod.Id == recipeId);
+            return hideoutTable.Production.Recipes?.FirstOrDefault(prod => prod.Id == recipeId);
         }
 
         private IEnumerable<Item> takeItems(MongoId sessionId, PmcData pmcData, HideoutSingleProductionStartRequestData requestData, HideoutAutomationData data)
