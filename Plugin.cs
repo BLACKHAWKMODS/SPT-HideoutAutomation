@@ -6,13 +6,21 @@ using HideoutAutomation.Patches.Hideout;
 using HideoutAutomation.Patches.View;
 using System;
 using UnityEngine;
+#if SPT50
+using BepInEx.Unity.IL2CPP;
+using Il2CppInterop.Runtime.Injection;
+#endif
 
 namespace HideoutAutomation
 {
     [BepInPlugin("com.KnotScripts.HideoutAutomation", "HideoutAutomation", VERSION)]
+#if SPT50
+    public class Plugin : BasePlugin
+#else
     public class Plugin : BaseUnityPlugin
+#endif
     {
-        public const string VERSION = "1.3.0";
+        public const string VERSION = "1.4.0";
 
         private ConfigEntry<bool> autoConstruct;
         private ConfigEntry<bool> autoInstall;
@@ -32,12 +40,28 @@ namespace HideoutAutomation
         private ConfigEntry<double> thresholdCurrencyHandover;
         private ConfigEntry<bool> useDialogWindow;
 
+#if SPT50
+        public override void Load()
+        {
+            this.initialize();
+        }
+#else
         private void Awake()
+        {
+            this.initialize();
+        }
+#endif
+
+        private void initialize()
         {
             try
             {
+#if SPT50
+                LogHelper.Logger = this.Log;
+                ClassInjector.RegisterTypeInIl2Cpp<UpdateMonoBehaviour>();
+#else
                 LogHelper.Logger = this.Logger;
-
+#endif
                 this.enablePatches();
                 this.setConfigurables();
             }
