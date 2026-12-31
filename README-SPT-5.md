@@ -17,6 +17,7 @@ This branch adds an SPT 5.0.1 build while keeping the original 4.x client projec
 - BepInEx 6 / IL2CPP included with that SPT install.
 - Launch SPT 5.0.1 at least once so BepInEx generates the assemblies in `BepInEx\interop`.
 - .NET 10 SDK.
+- Network access to the official SP-Tushonka NuGet feed (configured in `NuGet.Config`) for server package restore.
 - The SPT 5 client assemblies `SPTushonka.Common.dll` and `SPTushonka.Reflection.dll` in `BepInEx\plugins\sptushonka`.
 
 ## Build
