@@ -1,6 +1,5 @@
 ﻿using Comfort.Common;
 using EFT;
-using SPT.SinglePlayer.Utils.InRaid;
 
 namespace HideoutAutomation.Helpers
 {
@@ -8,8 +7,9 @@ namespace HideoutAutomation.Helpers
     {
         internal static bool HasRaidLoaded()
         {
-            return RaidTimeUtil.HasRaidLoaded()
-                && Singleton<AbstractGame>.Instance?.GameType != EGameType.Hideout;
+            AbstractGame? game = Singleton<AbstractGame>.Instance;
+            return game?.GameTimer != null
+                && game.GameType != EGameType.Hideout;
         }
     }
 }
