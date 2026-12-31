@@ -239,14 +239,12 @@ namespace HideoutAutomation.Server
             PmcData? pmcData = profileHelper.GetPmcProfile(sessionId);
             if (pmcData == null)
                 return;
-            IEnumerable<HideoutAreas?> areas = hideoutTable.Areas.Select(a => a.Type);
-            foreach (HideoutAreas? area in areas)
+            IEnumerable<HideoutAreas> areas = hideoutTable.Areas.Select(a => a.Type);
+            foreach (HideoutAreas area in areas)
             {
-                if (area is null)
+                if (this.areaIsProducing(pmcData, area))
                     continue;
-                if (this.areaIsProducing(pmcData, area.Value))
-                    continue;
-                this.ProduceNext(sessionId, pmcData, area.Value);
+                this.ProduceNext(sessionId, pmcData, area);
             }
         }
 
@@ -431,10 +429,11 @@ namespace HideoutAutomation.Server
                     continue;
 
                 Item? clone = cloner.Clone(item);
-                if (idWithCount.Count is double count)
+                if (idWithCount.Count.HasValue)
                 {
+                    int count = Convert.ToInt32(idWithCount.Count.Value);
                     ItemEventRouterResponse output = eventOutputHolder.GetOutput(sessionId);
-                    inventoryHelper.RemoveItemByCount(pmcData, id, (int)count, sessionId, output);
+                    inventoryHelper.RemoveItemByCount(pmcData, id, count, sessionId, output);
                     if (clone?.Upd != null)
                         clone.Upd.StackObjectsCount = count;
                 }
