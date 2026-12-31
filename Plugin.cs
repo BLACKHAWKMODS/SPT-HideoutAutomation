@@ -1,6 +1,7 @@
 ﻿using BepInEx;
 using BepInEx.Configuration;
 using HideoutAutomation.Helpers;
+using HideoutAutomation.MonoBehaviours;
 using HideoutAutomation.Patches.Application;
 using HideoutAutomation.Patches.Hideout;
 using HideoutAutomation.Patches.View;
