@@ -1,12 +1,13 @@
 ﻿#nullable enable
 
+using EFT.Hideout;
 using HideoutAutomation.Helpers;
 
 namespace HideoutAutomation.Extensions
 {
-    internal static class HideoutClassExtensions
+    internal static class HideoutRepresentationExtensions
     {
-        public static bool StartProducing(this HideoutClass hideoutClass, ProductionBuildAbstractClass scheme)
+        public static bool StartProducing(this HideoutRepresentation hideoutClass, BaseHideoutScheme scheme)
         {
             string schemeId = scheme._id;
             if (schemeId == null)
