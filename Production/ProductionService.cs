@@ -132,7 +132,7 @@ namespace HideoutAutomation.Production
                 produceView.UpdateView();
         }
 
-        private static bool isContinuousScheme(GClass2431 producer, string completedSchemeId)
+        private static bool isContinuousScheme(ItemsProducerBase producer, string completedSchemeId)
         {
             return producer.Schemes.ContainsKey(completedSchemeId) && producer.Schemes[completedSchemeId].continuous;
         }
