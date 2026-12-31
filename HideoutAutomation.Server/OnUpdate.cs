@@ -2,6 +2,7 @@
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Servers;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace HideoutAutomation.Server
@@ -11,18 +12,22 @@ namespace HideoutAutomation.Server
     {
         protected readonly HideoutConfig HideoutConfig = configServer.GetConfig<HideoutConfig>();
 
-        async Task<bool> IOnUpdate.OnUpdate(long secondsSinceLastRun)
+        Task<bool> IOnUpdate.OnUpdateAsync(long secondsSinceLastRun, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             if (secondsSinceLastRun < HideoutConfig.RunIntervalSeconds)
-                return false;
+                return Task.FromResult(false);
 
             foreach (var (sessionId, profile) in saveServer.GetProfiles())
             {
-                //HACK first few versions for compatibility.
+                cancellationToken.ThrowIfCancellationRequested();
+
+                // Keep legacy queue migration for existing player profiles.
                 hideoutAutomationService.MoveOldtoNewQueue(sessionId, profile.CharacterData?.PmcData);
                 hideoutAutomationService.UpdateProductionQueue(sessionId, profile.CharacterData?.PmcData);
             }
-            return true;
+
+            return Task.FromResult(true);
         }
     }
 }
