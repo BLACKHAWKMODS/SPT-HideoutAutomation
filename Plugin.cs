@@ -16,6 +16,9 @@ namespace HideoutAutomation
 {
     [BepInPlugin("com.KnotScripts.HideoutAutomation", "HideoutAutomation", VERSION)]
 #if SPT50
+    [BepInDependency("com.sptushonka.core")]
+#endif
+#if SPT50
     public class Plugin : BasePlugin
 #else
     public class Plugin : BaseUnityPlugin
@@ -65,6 +68,9 @@ namespace HideoutAutomation
 #endif
                 this.enablePatches();
                 this.setConfigurables();
+#if SPT50
+                ModulePatch.Summarise("HideoutAutomation");
+#endif
             }
             catch (Exception exception)
             {
