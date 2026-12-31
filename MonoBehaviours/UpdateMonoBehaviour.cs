@@ -17,13 +17,22 @@ using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+#if SPT50
+using BepInEx.Unity.IL2CPP.Utils.Collections;
+#endif
 
 #nullable enable
 
 namespace HideoutAutomation.MonoBehaviours
 {
+#if SPT50
+    public class UpdateMonoBehaviour : MonoBehaviour
+    {
+        public UpdateMonoBehaviour(IntPtr ptr) : base(ptr) { }
+#else
     internal class UpdateMonoBehaviour : MonoBehaviour
     {
+#endif
         private static readonly EAreaStatus[] interactableStatuses =
         [
             EAreaStatus.LockedToConstruct,
@@ -549,9 +558,18 @@ namespace HideoutAutomation.MonoBehaviours
             this.inDialog = true;
         }
 
+        private void startManagedCoroutine(IEnumerator routine)
+        {
+#if SPT50
+            this.StartCoroutine(routine.WrapToIl2Cpp());
+#else
+            this.StartCoroutine(routine);
+#endif
+        }
+
         private void startCoroutine()
         {
-            this.StartCoroutine(this.coroutine());
+            this.startManagedCoroutine(this.coroutine());
             if (Globals.Debug)
                 LogHelper.LogInfo($"Started coroutine");
         }
@@ -698,7 +716,7 @@ namespace HideoutAutomation.MonoBehaviours
                 if (Globals.Debug)
                     LogHelper.LogInfo("(HIP): contribution prompt accepted.");
                 if (this.hideoutInProgressExecuteContributionCandidates(candidates))
-                    this.StartCoroutine(this.refreshSimpleStashPanels());
+                    this.startManagedCoroutine(this.refreshSimpleStashPanels());
             }, () =>
             {
                 this.hipContributionDeniedThisCycle = true;
