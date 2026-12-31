@@ -16,7 +16,7 @@ namespace HideoutAutomation.Server.Patches
         public static bool PatchPrefix(PmcData pmcData, HideoutSingleProductionStartRequestData request, MongoId sessionID)
         {
             bool result = true;
-            if (ServiceLocator.ServiceProvider.GetService<HideoutAutomationService>() is HideoutAutomationService automationService)
+            if (PatchServiceProvider.Provider.GetService<HideoutAutomationService>() is HideoutAutomationService automationService)
             {
                 bool shouldStack = automationService.ShouldStack(sessionID, pmcData, request);
                 if (shouldStack)
