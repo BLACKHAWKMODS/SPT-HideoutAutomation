@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using SPTarkov.Common.Models.Logging;
 using Microsoft.Extensions.DependencyInjection;
 using SPTarkov.Reflection.Patching;
 using SPTarkov.Server.Core.Controllers;
@@ -9,6 +10,7 @@ using SPTarkov.Server.Core.Models.Eft.Hideout;
 using SPTarkov.Server.Core.Models.Eft.ItemEvent;
 using SPTarkov.Server.Core.Models.Utils;
 using SPTarkov.Server.Core.Services;
+using SPTarkov.Server.Core.Services.Locales;
 using SPTarkov.Server.Core.Utils;
 using System.Linq;
 using System.Reflection;
@@ -20,10 +22,10 @@ namespace HideoutAutomation.Server.Patches
         [PatchPrefix]
         public static bool PatchPrefix(PmcData pmcData, HideoutUpgradeCompleteRequestData request, MongoId sessionID, ItemEventRouterResponse output)
         {
-            if (ServiceLocator.ServiceProvider.GetService<DatabaseService>() is DatabaseService databaseService
-                && ServiceLocator.ServiceProvider.GetService<HttpResponseUtil>() is HttpResponseUtil httpResponseUtil
-                && ServiceLocator.ServiceProvider.GetService<ISptLogger<HideoutController>>() is ISptLogger<HideoutController> logger
-                && ServiceLocator.ServiceProvider.GetService<ServerLocalisationService>() is ServerLocalisationService serverLocalisationService)
+            if (PatchServiceProvider.Provider.GetService<DatabaseService>() is DatabaseService databaseService
+                && PatchServiceProvider.Provider.GetService<HttpResponseUtil>() is HttpResponseUtil httpResponseUtil
+                && PatchServiceProvider.Provider.GetService<ISptLogger<HideoutController>>() is ISptLogger<HideoutController> logger
+                && PatchServiceProvider.Provider.GetService<ServerLocalisationService>() is ServerLocalisationService serverLocalisationService)
             {
                 var hideout = databaseService.GetHideout();
                 var profileHideoutArea = pmcData.Hideout?.Areas?.FirstOrDefault(area => area.Type == request.AreaType);
