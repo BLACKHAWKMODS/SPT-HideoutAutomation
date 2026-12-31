@@ -6,7 +6,7 @@ using HideoutAutomation.Helpers;
 using HideoutAutomation.Production.Requests;
 using HideoutAutomation.Production.Responses;
 using Newtonsoft.Json;
-using SPT.Common.Http;
+using SPTushonka.Common.Http;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
