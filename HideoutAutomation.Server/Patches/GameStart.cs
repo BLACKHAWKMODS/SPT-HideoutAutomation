@@ -7,6 +7,7 @@ using SPTarkov.Server.Core.Helpers;
 using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Services;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using System.Linq;
 using System.Reflection;
 
@@ -24,9 +25,9 @@ namespace HideoutAutomation.Server.Patches
 
             //HACK Fix player profile
             if (PatchServiceProvider.Provider.GetService<ProfileHelper>() is ProfileHelper profileHelper
-                && PatchServiceProvider.Provider.GetService<DatabaseService>() is DatabaseService databaseService)
+                && PatchServiceProvider.Provider.GetService<HideoutTable>() is HideoutTable hideoutTable)
             {
-                var hideout = databaseService.GetHideout();
+                var hideout = hideoutTable;
                 if (hideout == null)
                     return;
                 var pmcData = profileHelper.GetPmcProfile(sessionId);
