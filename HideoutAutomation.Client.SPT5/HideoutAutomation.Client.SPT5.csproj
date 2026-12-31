@@ -34,6 +34,7 @@
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="SPTushonka.Analyzers.IL2CPP" Version="1.3.5.1-*" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
@@ -51,14 +52,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="BepInEx.Core"><HintPath>$(SptBepCore)\BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(SptBepCore)\BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="BepInEx.Unity.Common"><HintPath>$(SptBepCore)\BepInEx.Unity.Common.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="0Harmony"><HintPath>$(SptBepCore)\0Harmony.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(SptBepCore)\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Il2CppInterop.Common"><HintPath>$(SptBepCore)\Il2CppInterop.Common.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="SPTushonka.Reflection"><HintPath>$(SptTushonka)\SPTushonka.Reflection.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="SPTushonka.Common"><HintPath>$(SptTushonka)\SPTushonka.Common.dll</HintPath><Private>false</Private></Reference>
+    <!-- These are local SPT 5 runtime assemblies; none are copied into the plugin output. -->
+    <Reference Include="$(SptBepCore)\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(SptBepCore)\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(SptBepCore)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(SptBepCore)\0Harmony.dll" Private="false" />
+    <Reference Include="$(SptBepCore)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(SptBepCore)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(SptInterop)\*.dll" Exclude="$(SptInterop)\__Generated.dll" Private="false" />
+    <Reference Include="$(SptTushonka)\SPTushonka.*.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
