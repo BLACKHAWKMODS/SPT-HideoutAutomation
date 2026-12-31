@@ -95,12 +95,4 @@
     <Reference Include="Unity.TextMeshPro"><HintPath>$(SptInterop)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
-  <PropertyGroup>
-    <HideoutAutomationClientDist>$(MSBuildProjectDirectory)\..\dist\build\BepInEx\plugins\HideoutAutomation</HideoutAutomationClientDist>
-  </PropertyGroup>
-
-  <Target Name="StageHideoutAutomationClient" AfterTargets="Build">
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(HideoutAutomationClientDist)" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(TargetDir)Newtonsoft.Json.dll" DestinationFolder="$(HideoutAutomationClientDist)" SkipUnchangedFiles="true" Condition="Exists('$(TargetDir)Newtonsoft.Json.dll')" />
-  </Target>
 </Project>
