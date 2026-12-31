@@ -1,6 +1,7 @@
 ﻿using HideoutAutomation.Server.Patches;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace HideoutAutomation.Server
@@ -8,8 +9,10 @@ namespace HideoutAutomation.Server
     [Injectable(TypePriority = OnLoadOrder.PreSptModLoader)]
     public class OnLoad() : IOnLoad
     {
-        Task IOnLoad.OnLoad()
+        Task IOnLoad.OnLoadAsync(CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             new GameStart().Enable();
             new HandleRecipe().Enable();
             new MoveItem().Enable();
