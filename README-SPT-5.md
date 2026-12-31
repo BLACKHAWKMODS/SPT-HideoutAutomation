@@ -38,7 +38,7 @@ The ZIP contains both required plugin halves:
 
 ```
 BepInEx\plugins\HideoutAutomation\
-user\mods\HideoutAutomation\
+SPT_Runtime\user\mods\HideoutAutomation\
 ```
 
 Install by extracting the ZIP into the SPT 5.0.1 root directory.
