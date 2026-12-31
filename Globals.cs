@@ -1,6 +1,6 @@
 ﻿#nullable enable
 
-using BepInEx.Configuration;
+using BepInEx.Unity.IL2CPP.Configuration;
 using System;
 using System.Reflection;
 using UnityEngine;
