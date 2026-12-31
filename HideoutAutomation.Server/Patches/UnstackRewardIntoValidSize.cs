@@ -11,6 +11,7 @@ using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Eft.Hideout;
 using SPTarkov.Server.Core.Services;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils.Cloners;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,11 +31,9 @@ namespace HideoutAutomation.Server.Patches
                 return;
             if (PatchServiceProvider.Provider.GetService<HideoutController>() is not HideoutController hideoutController)
                 return;
-            if (PatchServiceProvider.Provider.GetService<DatabaseService>() is not DatabaseService databaseService)
+            if (PatchServiceProvider.Provider.GetService<HideoutTable>() is not HideoutTable hideoutDb)
                 return;
-            if (databaseService.GetHideout() is not SPTarkov.Server.Core.Models.Spt.Hideout.Hideout hideoutDb)
-                return;
-            IEnumerable<MongoId> completedProductions = hideoutAutomationService.CompletedProductions(pmcData);
+                        IEnumerable<MongoId> completedProductions = hideoutAutomationService.CompletedProductions(pmcData);
             foreach (MongoId recipeId in completedProductions)
             {
                 HideoutProduction? extra = hideoutDb.Production.Recipes?.FirstOrDefault(r => r.Id == recipeId);
