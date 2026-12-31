@@ -420,3 +420,6 @@ FodyWeavers.xsd
 /Libraries/
 /HideoutAutomation.sln
 /CodeMaid.config
+
+# SPT 5 build/package output
+/dist/
