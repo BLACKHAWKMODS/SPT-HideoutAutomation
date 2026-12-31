@@ -135,7 +135,7 @@ namespace HideoutAutomation.Patches.View
             }
         }
 
-        private static void patchResultItemIconViewFactory(GClass2440 scheme, string schemeId, int inProduction, HideoutItemViewFactory resultItemIconViewFactory)
+        private static void patchResultItemIconViewFactory(ProductionScheme scheme, string schemeId, int inProduction, HideoutItemViewFactory resultItemIconViewFactory)
         {
             if (inProduction > 0)
                 resultItemIconViewFactory.SetCounterText((scheme.count * inProduction).ToString());
