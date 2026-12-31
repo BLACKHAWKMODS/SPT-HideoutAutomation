@@ -5,6 +5,7 @@ using SPTarkov.Server.Core.Controllers;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Extensions;
 using SPTarkov.Server.Core.Helpers;
+using SPTarkov.Server.Core.Helpers.Items;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
@@ -25,11 +26,11 @@ namespace HideoutAutomation.Server.Patches
             PmcData? pmcData = HandleRecipe.LastCalledPmcData;
             if (pmcData == null)
                 return;
-            if (ServiceLocator.ServiceProvider.GetService<HideoutAutomationService>() is not HideoutAutomationService hideoutAutomationService)
+            if (PatchServiceProvider.Provider.GetService<HideoutAutomationService>() is not HideoutAutomationService hideoutAutomationService)
                 return;
-            if (ServiceLocator.ServiceProvider.GetService<HideoutController>() is not HideoutController hideoutController)
+            if (PatchServiceProvider.Provider.GetService<HideoutController>() is not HideoutController hideoutController)
                 return;
-            if (ServiceLocator.ServiceProvider.GetService<DatabaseService>() is not DatabaseService databaseService)
+            if (PatchServiceProvider.Provider.GetService<DatabaseService>() is not DatabaseService databaseService)
                 return;
             if (databaseService.GetHideout() is not SPTarkov.Server.Core.Models.Spt.Hideout.Hideout hideoutDb)
                 return;
@@ -54,9 +55,9 @@ namespace HideoutAutomation.Server.Patches
         /// </summary>
         protected static List<List<Item>> HandlePresetReward(HideoutProduction recipe)
         {
-            if (ServiceLocator.ServiceProvider.GetService<PresetHelper>() is not PresetHelper presetHelper)
+            if (PatchServiceProvider.Provider.GetService<PresetHelper>() is not PresetHelper presetHelper)
                 return [];
-            if (ServiceLocator.ServiceProvider.GetService<ICloner>() is not ICloner cloner)
+            if (PatchServiceProvider.Provider.GetService<ICloner>() is not ICloner cloner)
                 return [];
             Preset? defaultPreset = presetHelper.GetDefaultPreset(recipe.EndProduct);
             if (defaultPreset == null)
@@ -72,9 +73,9 @@ namespace HideoutAutomation.Server.Patches
 
         protected static void UnstackRewardIntoValidSize2(HideoutProduction recipe, List<List<Item>> itemAndChildrenToSendToPlayer, bool rewardIsPreset)
         {
-            if (ServiceLocator.ServiceProvider.GetService<ItemHelper>() is not ItemHelper itemHelper)
+            if (PatchServiceProvider.Provider.GetService<ItemHelper>() is not ItemHelper itemHelper)
                 return;
-            if (ServiceLocator.ServiceProvider.GetService<ICloner>() is not ICloner cloner)
+            if (PatchServiceProvider.Provider.GetService<ICloner>() is not ICloner cloner)
                 return;
             var rewardIsStackable = itemHelper.IsItemTplStackable(recipe.EndProduct);
             if (rewardIsStackable.GetValueOrDefault(false))
