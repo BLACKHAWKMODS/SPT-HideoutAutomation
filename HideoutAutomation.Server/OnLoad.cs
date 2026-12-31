@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace HideoutAutomation.Server
 {
-    [Injectable(TypePriority = OnLoadOrder.PreSptModLoader)]
+    [Injectable(TypePriority = OnLoadOrder.Preload)]
     public class OnLoad() : IOnLoad
     {
         Task IOnLoad.OnLoadAsync(CancellationToken cancellationToken)
