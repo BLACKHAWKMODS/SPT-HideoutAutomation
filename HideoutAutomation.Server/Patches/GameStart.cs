@@ -4,6 +4,7 @@ using SPTarkov.Reflection.Patching;
 using SPTarkov.Server.Core.Controllers;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Helpers;
+using SPTarkov.Server.Core.Helpers.Profile;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Services;
 using System.Linq;
@@ -16,14 +17,14 @@ namespace HideoutAutomation.Server.Patches
         [PatchPostfix]
         public static void PatchPostfix(MongoId sessionId)
         {
-            if (ServiceLocator.ServiceProvider.GetService<HideoutAutomationService>() is HideoutAutomationService automationService)
+            if (PatchServiceProvider.Provider.GetService<HideoutAutomationService>() is HideoutAutomationService automationService)
             {
                 automationService.StartFromStack(sessionId);
             }
 
             //HACK Fix player profile
-            if (ServiceLocator.ServiceProvider.GetService<ProfileHelper>() is ProfileHelper profileHelper
-                && ServiceLocator.ServiceProvider.GetService<DatabaseService>() is DatabaseService databaseService)
+            if (PatchServiceProvider.Provider.GetService<ProfileHelper>() is ProfileHelper profileHelper
+                && PatchServiceProvider.Provider.GetService<DatabaseService>() is DatabaseService databaseService)
             {
                 var hideout = databaseService.GetHideout();
                 if (hideout == null)
