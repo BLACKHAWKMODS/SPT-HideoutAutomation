@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace HideoutAutomation.Patches.Hideout
 {
-    internal class HideoutRepresentation_SetInventoryController : ModulePatch
+    internal class HideoutClass_SetInventoryController : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {
