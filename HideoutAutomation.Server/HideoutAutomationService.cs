@@ -322,8 +322,8 @@ namespace HideoutAutomation.Server
                                                                                                     .SelectMany(g => g.OrderBy(p => p.RequestData.Timestamp));
                 IEnumerable<Production?> productions = this.getAreaProductions(pmcData, area);
                 Production? currentProduction = productions.FirstOrDefault();
-                if (currentProduction != null && currentProduction.ProductionTime is double productionTime)
-                    startTimeStamp = currentProduction.StartTimestamp + (long)productionTime;
+                if (currentProduction != null && currentProduction.ProductionTime is int productionTime)
+                    startTimeStamp = currentProduction.StartTimestamp + productionTime;
                 foreach (var production in productionsSorted)
                 {
                     var recipeId = production.RequestData.RecipeId;
