@@ -10,6 +10,7 @@ using UnityEngine;
 #if SPT50
 using BepInEx.Unity.IL2CPP;
 using Il2CppInterop.Runtime.Injection;
+using SPTushonka.Reflection.Patching;
 #endif
 
 namespace HideoutAutomation
