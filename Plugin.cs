@@ -1,5 +1,6 @@
 ﻿using BepInEx;
 using BepInEx.Configuration;
+using KeyboardShortcut = BepInEx.Unity.IL2CPP.Configuration.KeyboardShortcut;
 using HideoutAutomation.Helpers;
 using HideoutAutomation.MonoBehaviours;
 using HideoutAutomation.Patches.Application;
