@@ -28,7 +28,7 @@ namespace HideoutAutomation.Patches.View
 
         private static bool checkRequirementsWithoutTools(Requirement[] requirements)
         {
-            IEnumerable<Item> allStashItems = Singleton<HideoutClass>.Instance.AllStashItems;
+            IEnumerable<Item> allStashItems = Singleton<HideoutRepresentation>.Instance.AllStashItems;
             foreach (Requirement requirement in requirements)
             {
                 if (requirement is ToolRequirement)
@@ -67,12 +67,12 @@ namespace HideoutAutomation.Patches.View
                 bool isProducingThisScheme = IsProducingThisScheme(produceView, schemeId);
                 if (isProducingThisScheme)
                     scheme.requirements = scheme.requirements.Where(req => req is not ToolRequirement).ToArray();
-                TasksExtensions.HandleExceptions(Singleton<HideoutClass>.Instance.StartSingleProduction(scheme, async delegate
+                TasksExtensions.HandleExceptions(Singleton<HideoutRepresentation>.Instance.StartSingleProduction(scheme, async delegate
                 {
                     if (Globals.Debug)
                         LogHelper.LogInfo($"inProductionArea: {inProductionArea}");
                     if (inProductionArea == 0)
-                        Singleton<HideoutClass>.Instance.StartProducing(scheme);
+                        Singleton<HideoutRepresentation>.Instance.StartProducing(scheme);
                     Singleton<ProductionService>.Instance.AddUpAreaCount(areaType);
                     await Task.Delay(500);
                     await Singleton<ProductionService>.Instance.GetState();
