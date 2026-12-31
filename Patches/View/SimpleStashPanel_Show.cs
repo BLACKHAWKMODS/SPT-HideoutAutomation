@@ -3,7 +3,7 @@ using EFT.UI;
 using HarmonyLib;
 using HideoutAutomation.Helpers;
 using HideoutAutomation.MonoBehaviours;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System;
 using System.Reflection;
 
