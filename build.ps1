@@ -30,8 +30,8 @@ if ($LASTEXITCODE -ne 0) {
     throw "Client build failed with exit code $LASTEXITCODE."
 }
 
-$distRoot = Join-Path $repoRoot "dist\SPT_Runtime"
-$serverDist = Join-Path $distRoot "user\mods\HideoutAutomation"
+$distRoot = Join-Path $repoRoot "dist\SPT_5_Root"
+$serverDist = Join-Path $distRoot "SPT_Runtime\user\mods\HideoutAutomation"
 $clientDist = Join-Path $distRoot "BepInEx\plugins\HideoutAutomation"
 $serverOutput = Join-Path $repoRoot "HideoutAutomation.Server\bin\$Configuration"
 $clientOutput = Join-Path $repoRoot "HideoutAutomation.Client.SPT5\bin\$Configuration"
@@ -63,5 +63,5 @@ Compress-Archive -Path (Join-Path $distRoot "*") -DestinationPath $zipPath -Forc
 
 Write-Host ""
 Write-Host "Build and packaging completed."
-Write-Host "Runtime folder: $distRoot"
+Write-Host "Game-root package folder: $distRoot"
 Write-Host "ZIP package:    $zipPath"
