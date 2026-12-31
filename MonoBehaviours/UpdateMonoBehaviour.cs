@@ -183,7 +183,7 @@ namespace HideoutAutomation.MonoBehaviours
                         LogHelper.LogInfo($"Not in a raid.");
                     if (Globals.Debug)
                         LogHelper.LogInfo($"Handle hideout upgrades.");
-                    HideoutClass hideout = Singleton<HideoutClass>.Instance;
+                    HideoutRepresentation hideout = Singleton<HideoutRepresentation>.Instance;
                     if (hideout == null)
                     {
                         if (Globals.Debug)
@@ -300,7 +300,7 @@ namespace HideoutAutomation.MonoBehaviours
 
         private int getItemCount(string templateId, bool isSpawnedInSession)
         {
-            HideoutClass hideout = Singleton<HideoutClass>.Instance;
+            HideoutRepresentation hideout = Singleton<HideoutRepresentation>.Instance;
             if (hideout == null || hideout.InventoryController_0 == null)
                 return 0;
             int count = 0;
@@ -398,7 +398,7 @@ namespace HideoutAutomation.MonoBehaviours
                 LogHelper.LogErrorWithNotification("HA: Appears to have raid loaded");
             if (this.cancellationToken?.IsCancellationRequested == true)
                 LogHelper.LogErrorWithNotification("HA: CancellationRequested");
-            HideoutClass hideout = Singleton<HideoutClass>.Instance;
+            HideoutRepresentation hideout = Singleton<HideoutRepresentation>.Instance;
             if (hideout == null)
             {
                 if (Globals.Debug)
@@ -477,7 +477,7 @@ namespace HideoutAutomation.MonoBehaviours
             }
         }
 
-        private void reloadHideoutRequirements(HideoutClass? hideout)
+        private void reloadHideoutRequirements(HideoutRepresentation? hideout)
         {
             this.lastRemoveAreaRequirements = null;
             this.lastRemoveCurrencyRequirements = null;
@@ -625,7 +625,7 @@ namespace HideoutAutomation.MonoBehaviours
             }
         }
 
-        private HIPContributionCandidate? hideoutInProgressCreateContributionCandidate(HideoutClass hideout, AreaData data, EAreaType areaType, List<Requirement> requirements)
+        private HIPContributionCandidate? hideoutInProgressCreateContributionCandidate(HideoutRepresentation hideout, AreaData data, EAreaType areaType, List<Requirement> requirements)
         {
             if (Globals.Debug)
                 LogHelper.LogInfo($"(HIP): CheckItemRequirements.");
